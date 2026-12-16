@@ -27,6 +27,7 @@ final readonly class DokumentSklepowyService
         match ($typ) {
             'PZ' => $this->magazyn->zwiekszStan($towar, $ilosc),
             'WZ' => $this->magazyn->zmniejszStan($towar, $ilosc),
+            default => throw new \DomainException(sprintf('Nieobslugiwany typ dokumentu sklepowego: "%s".', $typ,)),
         };
 
         $pozycja = new PozycjaDokumentu();
@@ -46,7 +47,9 @@ final readonly class DokumentSklepowyService
         return $pozycja;
     }
 
-    
+    /**
+    * @param array<int, array{towar: Towar, ilosc: int}> $pozycjeDokumentu
+    */
     // Dodaje wiele pozycji do dokumentu PZ/WZ i zapis w jednej transakcji SQL.
     public function dodajWielePozycji(DokumentSklepowy $dokument, array $pozycjeDokumentu): void
     {

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Entity;
 
 use App\Repository\PozycjaParagonuRepository;
@@ -16,7 +18,7 @@ class PozycjaParagonu
 
     #[ORM\ManyToOne(inversedBy: 'pozycje')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?Paragon $paragon = null;
+    private Paragon $paragon;
 
     #[ORM\ManyToOne]
     private ?Towar $towar = null;
@@ -32,12 +34,12 @@ class PozycjaParagonu
         return $this->id;
     }
 
-    public function getParagon(): ?Paragon
+    public function getParagon(): Paragon
     {
         return $this->paragon;
     }
 
-    public function setParagon(?Paragon $paragon): static
+    public function setParagon(Paragon $paragon): static
     {
         $this->paragon = $paragon;
 
@@ -88,8 +90,10 @@ class PozycjaParagonu
             return null;
         }
 
-        $wartosc = round($this->ilosc * (float) $this->cenaSprzedazy, 2);
+        // Przeliczenie na calkowite grosze zamiast floaty
+        $cenaWGroszach = (int) round((float) $this->cenaSprzedazy * 100);
+        $wartoscWGroszach = $this->ilosc * $cenaWGroszach;
 
-        return number_format($wartosc, 2, '.', '');
+        return number_format($wartoscWGroszach / 100, 2, '.', '');
     }
 }

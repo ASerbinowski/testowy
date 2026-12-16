@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Entity;
 
 use App\Repository\PozycjaDokumentuRepository;
@@ -16,7 +18,7 @@ class PozycjaDokumentu
 
     #[ORM\ManyToOne(inversedBy: 'pozycje')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?DokumentSklepowy $dokument = null;
+    private DokumentSklepowy $dokument;
 
     #[ORM\ManyToOne]
     private ?Towar $towar = null;
@@ -29,12 +31,12 @@ class PozycjaDokumentu
         return $this->id;
     }
 
-    public function getDokument(): ?DokumentSklepowy
+    public function getDokument(): DokumentSklepowy
     {
         return $this->dokument;
     }
 
-    public function setDokument(?DokumentSklepowy $dokument): static
+    public function setDokument(DokumentSklepowy $dokument): static
     {
         $this->dokument = $dokument;
 

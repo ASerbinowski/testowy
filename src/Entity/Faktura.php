@@ -217,12 +217,7 @@ class Faktura
 
     public function removePozycje(PozycjaFaktury $pozycje): static
     {
-        if ($this->pozycje->removeElement($pozycje)) {
-            // set the owning side to null (unless already changed)
-            if ($pozycje->getFaktura() === $this) {
-                $pozycje->setFaktura(null);
-            }
-        }
+        $this->pozycje->removeElement($pozycje);
 
         return $this;
     }

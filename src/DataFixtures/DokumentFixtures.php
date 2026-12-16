@@ -23,16 +23,16 @@ final class DokumentFixtures extends Fixture
     public function load(ObjectManager $manager): void
     {
         $wystawiajacy = $manager->find(Uzytkownik::class, 4);
-        $dostawca = $manager->find(Dostawca::class, 2);
-        $adresNadania = $manager->find(Adres::class, 2);
+        $dostawca = $manager->find(Dostawca::class, 1);
+        $adresNadania = $manager->find(Adres::class, 5);
         $adresOdbioru = $manager->find(Adres::class, 5);
-        $towar = $manager->find(Towar::class, 10);
+        $towar = $manager->find(Towar::class, 5);
 
        $dokument = (new DokumentSklepowy())
-            ->setNumerDokumentu('PZ/coscos/2026')
+            ->setNumerDokumentu('PZ/zxccxz/2026')
             ->setTyp('PZ')
-            ->setDataWystawienia(new \DateTimeImmutable('2026-12-20 19:16:59'))
-            ->setOpis('qwertyuiopasdfghjklzxcvbnm mkiikmjkijnmjujhnbhyhbgytgvftfcdrdxszzaq')
+            ->setDataWystawienia(new \DateTimeImmutable('2026-12-21 00:00:00'))
+            ->setOpis('prawo ohma nie wychodz z doma bez loma')
             ->setSkad($dostawca)
             ->setDokad(null)
             ->setWystawiajacy($wystawiajacy)
@@ -40,7 +40,7 @@ final class DokumentFixtures extends Fixture
             ->setAdresOdbioru($adresOdbioru);
         $manager->persist($dokument);
 
-        $this->dokumentSklepowyService->dodajPozycje($dokument, $towar, 1000, flush: false);
+        $this->dokumentSklepowyService->dodajPozycje($dokument, $towar, 500, flush: false);
 
         $manager->flush();
     }

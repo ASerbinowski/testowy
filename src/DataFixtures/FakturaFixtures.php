@@ -25,17 +25,17 @@ final class FakturaFixtures extends Fixture
     {
         // Ponizej dodawac wpisy do bazy:
         $kasjer = $manager->find(Uzytkownik::class, 4);
-        $platnosc = $manager->find(Platnosc::class, 2);
+        $platnosc = $manager->find(Platnosc::class, 3);
         $adres = $manager->find(Adres::class, 5);
-        $towar = $manager->find(Towar::class, 10);
-        $klient = $manager->find(Klient::class, 1);
+        $towar = $manager->find(Towar::class, 20);
+        $klient = $manager->find(Klient::class, 2);
 
         $faktura = (new Faktura())
             ->setNumerFaktury('xyzxyz')
-            ->setDataSprzedazy(new \DateTimeImmutable('2026-12-23'))
-            ->setDataWystawienia(new \DateTimeImmutable('2026-12-23'))
-            ->setTerminPlatnosci(new \DateTimeImmutable('2027-01-23'))
-            ->setCzyOplacona(true)
+            ->setDataSprzedazy(new \DateTimeImmutable('2026-12-01'))
+            ->setDataWystawienia(new \DateTimeImmutable('2026-12-01'))
+            ->setTerminPlatnosci(new \DateTimeImmutable('2027-01-01'))
+            ->setCzyOplacona(false)
             ->setKasjer($kasjer)
             ->setPlatnosc($platnosc)
             ->setAdres($adres)

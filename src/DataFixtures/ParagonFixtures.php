@@ -23,20 +23,20 @@ final class ParagonFixtures extends Fixture
     public function load(ObjectManager $manager): void
     {
         $kasjer = $manager->find(Uzytkownik::class, 4);
-        $platnosc = $manager->find(Platnosc::class, 1);
+        $platnosc = $manager->find(Platnosc::class, 4);
         $adres = $manager->find(Adres::class, 5);
         $towar = $manager->find(Towar::class, 10);
 
         $paragon = (new Paragon())
-            ->setNumerParagonu('xyzxyz')
-            ->setDataSprzedazy(new \DateTimeImmutable('2026-12-23 22:17:39'))
+            ->setNumerParagonu('ZAQ!2wsx')
+            ->setDataSprzedazy(new \DateTimeImmutable('2026-12-23 00:00:00'))
             ->setKasjer($kasjer)
             ->setPlatnosc($platnosc)
             ->setAdres($adres)
             ->setPromocja(null);
         $manager->persist($paragon);
 
-        $this->paragonService->dodajPozycje($paragon, $towar, ilosc: 100, flush: false);
+        $this->paragonService->dodajPozycje($paragon, $towar, ilosc: 1000, flush: false);
 
         $manager->flush();
     }

@@ -187,12 +187,7 @@ class DokumentSklepowy
 
     public function removePozycje(PozycjaDokumentu $pozycje): static
     {
-        if ($this->pozycje->removeElement($pozycje)) {
-            // set the owning side to null (unless already changed)
-            if ($pozycje->getDokument() === $this) {
-                $pozycje->setDokument(null);
-            }
-        }
+        $this->pozycje->removeElement($pozycje);
 
         return $this;
     }

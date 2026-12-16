@@ -157,12 +157,7 @@ class Paragon
 
     public function removePozycje(PozycjaParagonu $pozycje): static
     {
-        if ($this->pozycje->removeElement($pozycje)) {
-            // set the owning side to null (unless already changed)
-            if ($pozycje->getParagon() === $this) {
-                $pozycje->setParagon(null);
-            }
-        }
+        $this->pozycje->removeElement($pozycje);
 
         return $this;
     }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Entity;
 
 use App\Repository\PozycjaFakturyRepository;
@@ -16,7 +18,7 @@ class PozycjaFaktury
 
     #[ORM\ManyToOne(inversedBy: 'pozycje')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?Faktura $faktura = null;
+    private Faktura $faktura;
 
     #[ORM\ManyToOne]
     private ?Towar $towar = null;
@@ -35,12 +37,12 @@ class PozycjaFaktury
         return $this->id;
     }
 
-    public function getFaktura(): ?Faktura
+    public function getFaktura(): Faktura
     {
         return $this->faktura;
     }
 
-    public function setFaktura(?Faktura $faktura): static
+    public function setFaktura(Faktura $faktura): static
     {
         $this->faktura = $faktura;
 
